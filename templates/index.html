@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Missionaries &amp; Cannibals | Cyberpunk Solver</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <!-- Background layers -->
+  <div class="hex-bg"></div>
+  <div class="data-lines"></div>
+
+  <div class="container">
+
+    <!-- ══ HEADER ══════════════════════════════════════════ -->
+    <header>
+      <div class="header-eyebrow">// AI PUZZLE ENGINE v2.0</div>
+      <div class="header-title-wrap">
+        <h1 data-text="Missionaries &amp; Cannibals">Missionaries &amp; Cannibals</h1>
+      </div>
+      <div class="header-sub">BFS&nbsp;SOLVER &nbsp;·&nbsp; CHALLENGE&nbsp;MODE &nbsp;·&nbsp; INTERACTIVE</div>
+      <div class="neon-bar"></div>
+    </header>
+
+    <!-- ══ TWO-COLUMN SECTIONS ══════════════════════════════ -->
+    <div class="sections">
+
+      <!-- ── SOLVER MODE ─────────────────────────────────── -->
+      <div class="card">
+        <div class="card-corner tl"></div>
+        <div class="card-corner tr"></div>
+        <div class="card-corner bl"></div>
+        <div class="card-corner br"></div>
+
+        <div class="card-header">
+          <span class="card-icon">🧠</span>
+          <span class="card-title">Solver Mode</span>
+          <span class="card-badge">BFS</span>
+        </div>
+
+        <div class="instructions">
+          <span class="hl">RULES:</span> Move all missionaries 👨‍🔬 &amp; cannibals 🧟 across the river.<br>
+          Boat holds <span class="hl">max 2</span> people. Cannibals must <span class="hlp">never</span> outnumber missionaries on either bank.<br>
+          Enter counts below → hit <span class="hl">SOLVE</span> to see the optimal BFS path.
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>👨‍🔬 Missionaries</label>
+            <input type="number" id="solver-m" value="3" min="1" max="10" />
+          </div>
+          <div class="form-group">
+            <label>🧟 Cannibals</label>
+            <input type="number" id="solver-c" value="3" min="1" max="10" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="runSolver()">⚡ SOLVE</button>
+        </div>
+
+        <div id="solver-output"></div>
+      </div>
+
+      <!-- ── CHALLENGE MODE ──────────────────────────────── -->
+      <div class="card">
+        <div class="card-corner tl"></div>
+        <div class="card-corner tr"></div>
+        <div class="card-corner bl"></div>
+        <div class="card-corner br"></div>
+
+        <div class="card-header">
+          <span class="card-icon">🎮</span>
+          <span class="card-title">Challenge Mode</span>
+          <span class="card-badge">LIVE</span>
+        </div>
+
+        <div class="instructions">
+          <span class="hl">OBJECTIVE:</span> Transport all 3 👨‍🔬 &amp; 3 🧟 from <span class="hl">LEFT → RIGHT</span>.<br>
+          Boat capacity: <span class="hl">2 persons max · 1 minimum</span> per trip.<br>
+          Cannibals <span class="hlp">must never outnumber</span> missionaries on any occupied bank.
+        </div>
+
+        <!-- Move counter bar -->
+        <div class="move-counter">
+          <span class="move-label">// MOVES TAKEN</span>
+          <span class="move-count" id="move-count">000</span>
+        </div>
+
+        <!-- River visual -->
+        <div class="river-display">
+          <div class="bank bank-left">
+            <div class="bank-label">◄ LEFT BANK</div>
+            <div class="bank-entities" id="left-bank"></div>
+          </div>
+
+          <div class="river-center">
+            <div class="boat-icon" id="boat-emoji">🚤</div>
+            <div class="boat-side-label" id="boat-side-label">LEFT</div>
+          </div>
+
+          <div class="bank bank-right">
+            <div class="bank-label">RIGHT BANK ►</div>
+            <div class="bank-entities" id="right-bank"></div>
+          </div>
+        </div>
+
+        <!-- Status message -->
+        <div class="game-status status-ok" id="game-status">
+          🚤 Make your first move!
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Move inputs -->
+        <div class="form-row">
+          <div class="form-group">
+            <label>👨‍🔬 Send Missionaries</label>
+            <input type="number" id="game-m" value="1" min="0" max="3" />
+          </div>
+          <div class="form-group">
+            <label>🧟 Send Cannibals</label>
+            <input type="number" id="game-c" value="0" min="0" max="3" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-go" id="go-btn" onclick="makeMove()">GO 🚤</button>
+          <button class="btn btn-secondary" onclick="resetGame()">↺ RESET</button>
+        </div>
+      </div>
+
+    </div><!-- /.sections -->
+  </div><!-- /.container -->
+
+  <footer>
+    MISSIONARIES &amp; CANNIBALS &nbsp;·&nbsp; BFS ENGINE &nbsp;·&nbsp; <span class="hl">CYBERPUNK EDITION</span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
